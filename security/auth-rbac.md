@@ -17,8 +17,8 @@ The system enforces authorization via strict role definitions. The primary roles
 | Role | Scope | Key Capabilities |
 | :--- | :--- | :--- |
 | **SUPER_ADMIN** | Global System | Can create Library branches, manage global subscriptions, view aggregate analytics, and manage other Super Admins. |
-| **LIBRARIAN** | Single Library | Can manage floors, seats, staff, local subscriptions, manual bookings, and view branch-specific revenue. Cannot see data from other branches. |
-| **STUDENT** | Member Account | Can book seats, view own transaction history, load wallet balance, and update personal profile. Cannot perform administrative actions. |
+| **LIBRARIAN** | Single Library | Can manage floors, seats, staff, local subscriptions, manual bookings, branches, and view branch-specific revenue. Cannot see data from other libraies. |
+| **STUDENT** | Member Account | Can book seats, mark attendance, view own transaction history, load wallet balance, and update personal profile. Cannot perform administrative actions. |
 
 ### Implementation Mechanism
 

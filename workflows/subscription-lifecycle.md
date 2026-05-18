@@ -4,8 +4,8 @@ S3 Library supports robust monetization through recurring subscriptions, handled
 
 ## 📦 Types of Subscriptions
 
-1. **Fixed Subscriptions:** A dedicated seat is reserved exclusively for a student for the duration of the plan (e.g., Seat 12 for 1 month). The seat is marked as `UNAVAILABLE` or permanently `OCCUPIED` to others.
-2. **Flexible Subscriptions:** The student pays a monthly fee to access the library, but seats are claimed on a first-come, first-served basis per session.
+1. **Fixed Subscriptions:** A dedicated seat is reserved exclusively for a student for the duration of the plan (e.g., Seat 12 for 1 month). The seat is marked as `RESERVED`.
+2. **Flexible Subscriptions:** The student pays a hourly fee to access the library, but seats are claimed on a first-come, first-served basis per session.
 
 ## 🔄 The Purchase & Renewal Flow
 

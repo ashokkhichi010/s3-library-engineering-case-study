@@ -17,12 +17,12 @@ The system maintains three conceptual environments:
 - **Process Management:** In a raw VPS setup, PM2 is recommended for managing the Node process, ensuring automatic restarts on failure and utilizing multi-core processing via cluster mode.
 
 ### Frontend Applications
-- **Library Admin Panel:** Built as a static SPA (Single Page Application). Deployed via CDN or static web hosting platforms (e.g., Firebase Hosting, AWS S3 + CloudFront, Vercel, or Netlify). The project includes Firebase configuration (`firebase.json`), indicating native support for Firebase Hosting.
+- **Library Admin Panel:** Built as a static SPA (Single Page Application). Deployed via static web hosting platforms (e.g., Firebase Hosting). The project includes Firebase configuration (`firebase.json`), indicating native support for Firebase Hosting.
 - **Website:** Similar static deployment strategy as the Admin Panel. It includes a custom `post-build.js` step to optimize assets before deployment.
 
 ### Mobile Application
-- **Student App (Flutter):** Compiled natively for Android (`.apk` / `.aab`) and iOS. 
-- **Distribution:** Deployed via Google Play Store and Apple App Store. Test builds are distributed via Firebase App Distribution.
+- **Student App (Flutter):** Compiled natively for Android (`.apk` / `.aab`). 
+- **Distribution:** Deployed via Google Play Store.
 
 ## 🗄️ Database Strategy
 - **MongoDB:** The primary data store. Recommended to use MongoDB Atlas (managed database) for automated backups, scaling, and high availability.
@@ -30,7 +30,7 @@ The system maintains three conceptual environments:
 
 ## 🔒 Security Configuration
 - **CORS:** Configured on the NestJS API to strictly allow traffic only from the registered origins (Admin Panel URL, Website URL) and mobile app identifiers.
-- **Environment Variables:** All secrets (JWT Secret, Database URIs, Razorpay Keys, Firebase Admin SDK keys) are strictly managed via `.env` files and injected into the CI/CD pipeline. No secrets are committed to the repository.
+- **Environment Variables:** All secrets (JWT Secret, Database URIs, Razorpay Keys, Firebase Admin SDK keys) are strictly managed via `.env` files. No secrets are committed to the repository.
 - **Rate Limiting:** Implemented via `@nestjs/throttler` to protect critical endpoints (login, OTP generation) from brute-force attacks.
 
 ## ⚙️ Typical CI/CD Pipeline Flow
@@ -46,5 +46,5 @@ graph LR
     
     PushDocker --> DeployBackend[Deploy to Server]
     BuildReact --> DeployHosting[Deploy to Firebase/CDN]
-    BuildFlutter --> Store[Release to App Stores]
+    BuildFlutter --> Store[Release to Play Stores]
 ```
